@@ -1,6 +1,6 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query} from '@nestjs/common';
 import { CatService } from './cat.service';
-import express from 'express';
+
 
 
 // localhost:3000/cat
@@ -18,5 +18,11 @@ export class CatController {
         console.log('id: ', id);
         console.log('query: ', query);
         return this.catService.introduce();
+    }
+
+    @Post('edit')
+    public modifyDetail(@Body() body: any): string {
+        console.log('body: ', body);
+        return this.catService.modifyDetail();
     }
 }

@@ -10,4 +10,8 @@ export class CatService {
     public introduce(): string {
         return "My name is Tom"
     }
+
+    public modifyDetail(): string {
+        return 'Seccessufully modified';
+    }
 }
